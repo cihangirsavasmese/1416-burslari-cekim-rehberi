@@ -1,0 +1,447 @@
+<title>1416 Bursları Çekim Rehberi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: üstte sekmeler (genel + her kurum), her sekmede kartlar; kurum sekmelerinde replik ve görüntü işaret listeleri. Tek tema (açık), TEGM rehberiyle aynı aile. */
+:root{
+  --red:#c3262b; --red-soft:#f8e9e9; --bg:#f1f2f4; --card:#fbfbfc; --ink:#262b33; --muted:#5f6873; --line:#e1e4e8;
+  --ok:#1d7a46; --ok-soft:#e6f3ec;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);margin:0}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:1.6rem 1rem}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(21px,4.4vw,27px);line-height:1.25;margin:.25rem 0 .7rem;font-weight:700;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
+.facts b{font-weight:600}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav a.kurum{color:var(--ink)}
+nav a .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+nav a .dot.off{background:var(--muted)}
+nav a:hover,nav a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+nav a[aria-current="page"]{background:var(--red);border-color:var(--red);color:#fff}
+nav a[aria-current="page"] .dot{background:#fff}
+nav .sep{flex:none;width:1px;background:var(--line);margin:4px 2px}
+main{padding-block:1.2rem 2.5rem}
+.panel > h2{font-size:22px;margin:0 0 .2rem;font-weight:700;text-wrap:balance}
+.panel > .sub{color:var(--muted);margin:0 0 1rem;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.card h3{font-size:15px;margin:0 0 .4rem;font-weight:700;color:var(--red)}
+.card.warn{background:var(--red-soft);border-color:#ecc9c9}
+.card.good{background:var(--ok-soft);border-color:#b9dcc7}
+.card.good h3{color:var(--ok)}
+.card p{margin:.3rem 0}
+.card ul,.card ol{margin:.2rem 0;padding-left:1.2rem}
+.card li{padding:2px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:12px}
+.grid>.card{margin-bottom:0;min-width:0}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.check{list-style:none;padding:0;margin:0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.check input{width:18px;height:18px;margin:4px 0 0;accent-color:var(--red);flex:none}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.check .code{font-weight:700;font-variant-numeric:tabular-nums;color:var(--red);margin-right:6px}
+.line{display:block}
+.hint{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.quote{font-size:17px}
+.blank{display:inline-block;min-width:8ch;border-bottom:1px dashed var(--muted)}
+.bar{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.bar div{flex:1;height:5px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red)}
+button,.step a{font:600 14px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none}
+button:hover,button:focus-visible,.step a:hover,.step a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+.step{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.step a.next{background:var(--red);border-color:var(--red);color:#fff;margin-left:auto}
+textarea{width:100%;min-height:90px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}
+.kv dt{font-weight:600}
+.kv dd{margin:0;min-width:0}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 10px;background:var(--red-soft);color:var(--red)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.card a{color:var(--red);font-weight:600}
+footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
+@media (prefers-reduced-motion:no-preference){nav a{transition:background .15s,color .15s,border-color .15s}}
+</style>
+
+<header class="wrap">
+  <div class="eyebrow">YEĞİTEK · Çekim ekibi</div>
+  <h1>1416 Bursları Tanıtım Filmi – Çekim Rehberi</h1>
+  <div class="facts">
+    <span><b>Çekim:</b> TPAO, MTA, TAGEM Yenimahalle, TAGEM Lalahan</span>
+    <span><b>Elde, çekim yok:</b> TENMAK, SSB, TCDD</span>
+    <span><b>Film:</b> ~6 dk 20 sn</span>
+  </div>
+</header>
+
+<nav aria-label="Bölümler"><div class="wrap" id="tabs">
+  <a href="#kisaca">Kısaca</a><a href="#kurallar">Set kuralları</a><a href="#ekipman">Ekipman</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a class="kurum" href="#tpao"><span class="dot"></span>TPAO</a><a class="kurum" href="#mta"><span class="dot"></span>MTA</a><a class="kurum" href="#tagem"><span class="dot"></span>Yenimahalle</a><a class="kurum" href="#lalahan"><span class="dot"></span>Lalahan</a><a class="kurum" href="#tenmak"><span class="dot off"></span>TENMAK</a><a class="kurum" href="#ssb-tcdd"><span class="dot off"></span>SSB · TCDD</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="#sonra">Çekimden sonra</a>
+</div></nav>
+
+<main class="wrap">
+
+<section class="panel" id="p-kisaca">
+  <h2>Kısaca</h2>
+  <p class="sub">Çekime ilk kez katılanlar için.</p>
+  <div class="card">
+    <p>1416 Bursları, Türkiye'nin stratejik alanlarda yurt dışına gönderdiği bursiyerlerin programı. Film, bu bursiyerlerin bugün hangi kurumda ne iş yaptığını gösteriyor. Mesaj: <b>"Türkiye İçin Yetişen İnsan, Türkiye İçin Üreten Güç."</b></p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Ne çekiyoruz?</h3><p>Her kurumda bir bursiyer. Senaryoda yazan 3–4 kısa cümleyi söylüyor, birkaç kısa ek soruyu yanıtlıyor, sonra çalışırken görüntülüyoruz. Uzun röportaj yok.</p></div>
+    <div class="card"><h3>Hangi kurumlar?</h3><p>TPAO, MTA ve TAGEM'e bağlı iki kurumda (Yenimahalle ve Lalahan) çekim yapılacak. TENMAK, SSB ve TCDD bölümleri Ekim–Kasım çekimlerinden kurgulanacak.</p></div>
+    <div class="card"><h3>Kurum başına süre</h3><p>Yarım gün: replikler ~30 dk, ek sorular ~20 dk, çalışma görüntüleri ~1,5 saat, kurulum ve toplama ~1 saat.</p></div>
+    <div class="card"><h3>Bakış</h3><p>Bütün bursiyerler <b>kamera dışına</b>, objektifin yanındaki yönetmene bakarak konuşuyor. SSB ve TCDD de böyle çekildi.</p></div>
+  </div>
+  <div class="card"><h3>Film akışı · ~6 dk 20 sn</h3><div class="tbl"><table>
+    <tr><th>Süre</th><th>Sahne</th><th>Durum</th></tr>
+    <tr><td>0:00–0:30</td><td>Türkiye'nin ihtiyaçları</td><td><span class="pill">Derleme</span></td></tr>
+    <tr><td>0:30–0:50</td><td>Bir burs, bir yolculuk</td><td><span class="pill">Fotoğraf + ek sorular</span></td></tr>
+    <tr><td>0:50–1:25</td><td>Enerji · Türkiye Petrolleri (Batman)</td><td><span class="pill">Çekilecek</span></td></tr>
+    <tr><td>1:25–2:00</td><td>Maden · MTA</td><td><span class="pill">Çekilecek</span></td></tr>
+    <tr><td>2:00–2:35</td><td>Nükleer · TENMAK</td><td><span class="pill ok">Elde var</span></td></tr>
+    <tr><td>2:35–3:15</td><td>Savunma · Savunma Sanayii Başkanlığı</td><td><span class="pill ok">Elde var</span></td></tr>
+    <tr><td>3:15–3:50</td><td>Ulaşım · TCDD (Haydarpaşa)</td><td><span class="pill ok">Elde var</span></td></tr>
+    <tr><td>3:50–4:50</td><td>Tarım · TAGEM Yenimahalle ve TAGEM Lalahan</td><td><span class="pill">Çekilecek</span></td></tr>
+    <tr><td>4:50–5:40</td><td>Ortak hikâye ve tek cümleler (iç içe)</td><td><span class="pill">Derleme</span></td></tr>
+    <tr><td>5:40–6:20</td><td>Final</td><td><span class="pill">Derleme</span></td></tr>
+  </table></div><p class="hint">Her kurum bölümü 30–40 sn. Senaryodaki Düzenleme ve Güvenlik sahnesi filmde yok; MTA bölümü eklendi. Süreler kâğıt kurguyla netleşecek.</p></div>
+  <div class="card warn"><h3>Sette olacaksanız</h3><p>Replik çekimi sırasında bursiyerin bakış çizgisinde durmayın, telefonunuzu sessize alın. Kurum personeli kadraja girecekse önce izin alın.</p></div>
+</section>
+
+<section class="panel" id="p-kurallar" hidden>
+  <h2>Set kuralları</h2>
+  <p class="sub">Çekim yapılacak dört kurumda da (TPAO, MTA, TAGEM Yenimahalle, TAGEM Lalahan) aynı. Finalde bütün bursiyerler art arda kesileceği için tutarlılık her şeyden önemli.</p>
+  <div class="card"><h3>Her kurumda çekilecek 4 parça</h3><div class="tbl"><table>
+    <tr><th>Parça</th><th>Ne</th><th>Nasıl</th></tr>
+    <tr><td>A</td><td>Kurum sahnesinin replikleri</td><td>Her cümle ayrı, en az 3 tekrar. İki kamera: orta + yakın.</td></tr>
+    <tr><td>B</td><td>Sahne 10 için tek cümle</td><td>Yakın plan, 3 tekrar, biri biraz daha yavaş.</td></tr>
+    <tr><td>C</td><td>Final için sessiz an</td><td>8–10 sn kıpırdamadan, kamera dışına bakış. Bir geniş, bir yakın.</td></tr>
+    <tr><td>D</td><td>Çalışma görüntüleri</td><td>Kurum sekmesindeki listeye göre, bursiyer kadrajda.</td></tr>
+    <tr><td>E</td><td>İlk iş günü planı</td><td>3–4 sn: kapıdan giriş, kart okutma ya da masaya oturma.</td></tr>
+    <tr><td>F</td><td>Ek sorular</td><td>Replikler bittikten sonra, aynı kadrajda. 4 ortak + 1 kuruma özel soru, ~20 dk.</td></tr>
+  </table></div></div>
+  <div class="card"><h3>F · Ek sorular nasıl sorulur?</h3><ul>
+    <li>Amaç: replikleri ısıtacak doğal cümleler ve Sahne 2, 9, 10 için yedek malzeme. Yanıt 15–30 sn yeterli.</li>
+    <li>Bursiyer soruyu yanıtın içine alsın: "Yurt dışında beni en çok değiştiren şey…" diye başlasın. Yönetmenin sesi kurguda kullanılmaz.</li>
+    <li>Yönetmen bursiyerin sözünü kesmez; yanıt bitince 2 sn bekler, sonra "teşekkürler" der.</li>
+    <li>Uzun yanıt gelirse "bunu tek cümleyle söyler misiniz?" diye bir kez daha istenir.</li>
+  </ul></div>
+  <div class="grid">
+    <div class="card"><h3>Bakış</h3><ul>
+      <li>Yönetmen objektifin 30–40 cm yanında, göz hizasında oturur. Bursiyer ona bakar.</li>
+      <li>Referans SSB ve TCDD röportajları. TCDD bursiyeri kadrajın soluna bakıyor.</li>
+      <li>Her kurumun bakış yönünü yazın (sol / sağ). Finalde dönüşümlü kesilecek.</li>
+      <li>Teleprompter yok.</li>
+    </ul></div>
+    <div class="card"><h3>Replik nasıl alınır?</h3><ul>
+      <li>Bursiyer cümleyi okur, sonra kâğıda bakmadan söyler.</li>
+      <li>Yönetmen cümleyi soru gibi sorabilir: "Bugün nerede görev yapıyorsunuz?"</li>
+      <li>Kelimesi kelimesine olmasa da anlamı aynıysa kabul.</li>
+      <li>Her tekrardan önce 3 sn sessizlik, sonra "buyurun".</li>
+    </ul></div>
+    <div class="card"><h3>Kamera</h3><ul>
+      <li>İki Sony A7 III, önceki çekimlerle aynı ayar: 3840×2160, 25p</li>
+      <li>Enstantane 1/50, beyaz ayarı manuel</li>
+      <li>A kamera orta plan, B kamera yakın ya da yan açı</li>
+      <li>Kadraj, ışık ve arka plan derinliği SSB röportajına yakın</li>
+    </ul></div>
+    <div class="card"><h3>Ses</h3><ul>
+      <li>Yaka mikrofonu + boom, ikisi ayrı kanala</li>
+      <li>Tepeler −12 dB civarında</li>
+      <li>Kulaklıkla dinleyin; hışırtı ve dış sesi o an söyleyin</li>
+      <li>Her mekânda 30 sn oda sesi</li>
+    </ul></div>
+  </div>
+  <div class="card"><h3>Süreklilik</h3><ul>
+    <li>Bursiyer A, B, C, D ve E parçalarında aynı kıyafetle. Kurum kartı görünebilir.</li>
+    <li>Kurumdan bir kişi sette olsun: izin, kapı ve personel kadrajı için.</li>
+    <li>Kurum logosu ya da tabelası bir planda net görünsün.</li>
+  </ul></div>
+  <div class="card warn"><h3>Gizlilik</h3><p>Ekranlarda gizli belge, şifre ya da kişisel bilgi görünmesin. Özellikle TPAO kontrol odalarında ve laboratuvarlarda kurum görevlisine sorun; şüpheli planı not edin.</p></div>
+</section>
+
+<section class="panel" id="p-ekipman" hidden>
+  <h2>Ekipman</h2>
+  <p class="sub">Çanta hazırlarken ve toplarken işaretleyin. İşaretler sadece bu cihazda saklanır.</p>
+  <div class="bar"><span id="pc-ekipman">0 / 0</span><div><i id="pb-ekipman"></i></div><button type="button" data-reset="ekipman">Sıfırla</button></div>
+  <div class="grid" data-group="ekipman">
+    <div class="card"><h3>Kamera</h3><ul class="check">
+      <li><label><input type="checkbox" id="e-k1"><span>2 × Sony A7 III</span></label></li>
+      <li><label><input type="checkbox" id="e-k2"><span>Lensler (önceki çekimlerdeki setle aynı)</span></label></li>
+      <li><label><input type="checkbox" id="e-k3"><span>Her kamera için 2 boş SD kart</span></label></li>
+      <li><label><input type="checkbox" id="e-k4"><span>Kamera başına 3 dolu batarya ve şarj cihazı</span></label></li>
+      <li><label><input type="checkbox" id="e-k5"><span>2 tripod, 1 gimbal ya da omuz rig</span></label></li>
+    </ul></div>
+    <div class="card"><h3>Ses</h3><ul class="check">
+      <li><label><input type="checkbox" id="e-s1"><span>Kablosuz yaka seti, şarjlı</span></label></li>
+      <li><label><input type="checkbox" id="e-s2"><span>Boom mikrofon, sırık ve XLR</span></label></li>
+      <li><label><input type="checkbox" id="e-s3"><span>Kamera girişi için kablolar</span></label></li>
+      <li><label><input type="checkbox" id="e-s4"><span>Kulaklık</span></label></li>
+    </ul></div>
+    <div class="card"><h3>Işık</h3><ul class="check">
+      <li><label><input type="checkbox" id="e-i1"><span>2 LED panel ve standları</span></label></li>
+      <li><label><input type="checkbox" id="e-i2"><span>Arka ışık ve küçük şemsiye</span></label></li>
+      <li><label><input type="checkbox" id="e-i3"><span>Uzatma kablosu, çoklu priz</span></label></li>
+    </ul></div>
+    <div class="card"><h3>Drone ve yedekleme</h3><ul class="check">
+      <li><label><input type="checkbox" id="e-d1"><span>DJI drone, bataryalar, boş kart (izin varsa)</span></label></li>
+      <li><label><input type="checkbox" id="e-d2"><span>Laptop ve kart okuyucu</span></label></li>
+      <li><label><input type="checkbox" id="e-d3"><span>2 ayrı harici disk</span></label></li>
+      <li><label><input type="checkbox" id="e-d4"><span>Basılı replik kâğıtları (bursiyere verilecek)</span></label></li>
+      <li><label><input type="checkbox" id="e-d5"><span>Gaffer bant, kablo bağı, kalem</span></label></li>
+    </ul></div>
+  </div>
+  <div class="card warn"><h3>Drone</h3><p><b>Drone çekilecek yerler:</b> TPAO Batman, MTA ve TAGEM Yenimahalle. Batman'da eldeki 17 Eylül görüntüleri yeterli değil, yeniden çekilecek. Uçuş izni her yerde önceden alınsın.</p></div>
+</section>
+
+<!-- Kurum sekmeleri aşağıdaki veriden üretilir -->
+<div id="kurumlar"></div>
+
+<section class="panel" id="p-tenmak" hidden>
+  <h2>TENMAK · Türkiye Enerji, Nükleer ve Maden Araştırma Kurumu</h2>
+  <p class="sub">Sahne 4 · Nükleer Teknoloji ve Araştırma · Ankara · Filmde ~40 sn. Röportajlar ve laboratuvar görüntüleri 15–16 Ekim çekiminden elde. Yeni çekim yok; bölüm eldeki görüntülerle kurulur.</p>
+  <div class="grid">
+    <div class="card good"><h3>Elde olan · Kamera A, 36 klip, ~35 dk</h3><dl class="kv">
+      <dt>Röportaj 1</dt><dd>C0001–C0006 (~15 dk), laboratuvarda, mikroskop ve ekranların önünde</dd>
+      <dt>Röportaj 2</dt><dd>C0018–C0022 (~10 dk), laboratuvarda, cihazların önünde</dd>
+      <dt>Çalışma</dt><dd>C0007–C0017 ve C0023–C0036: laboratuvar, ekipman, yakın planlar</dd>
+      <dt>Klasör</dt><dd><code>Enerji ve Maden Araştırmaları Merkezi/Cam_A</code></dd>
+    </dl></div>
+  </div>
+  <div class="bar"><span id="pc-tenmak">0 / 0</span><div><i id="pb-tenmak"></i></div><button type="button" data-reset="tenmak">Sıfırla</button></div>
+  <div class="card" data-group="tenmak"><h3>Yapılacaklar</h3><ul class="check">
+    <li><label><input type="checkbox" id="tm1"><span>Filmde hangi röportajın (ya da ikisinin) kullanılacağına karar</span></label></li>
+    <li><label><input type="checkbox" id="tm2"><span>İki röportajın transkripti (MacWhisper, large-v3, Türkçe, .srt)</span></label></li>
+    <li><label><input type="checkbox" id="tm3"><span>Transkriptten kâğıt kurgu: alan, görev, taşıyıcı cümle, Sahne 10 cümlesi, final anı</span></label></li>
+    <li><label><input type="checkbox" id="tm4"><span>Bursiyerden ad, alan, ülke/üniversite, unvan (alt yazı için)</span></label></li>
+    <li><label><input type="checkbox" id="tm5"><span>Bursiyerden yurt dışı dönemi fotoğrafları (5–10 adet)</span></label></li>
+  </ul></div>
+  <div class="card"><h3>Röportajda aranacak anlamlar</h3><div class="tbl"><table>
+    <tr><td>Alanı</td><td>Hangi alanda eğitim aldığı</td></tr>
+    <tr><td>Görevi</td><td>Bugün TENMAK'ta görev yaptığı</td></tr>
+    <tr><td>Taşıyıcı</td><td>Uzmanlığını Türkiye'nin nükleer teknoloji ve araştırma kapasitesini geliştirmek için kullandığı</td></tr>
+    <tr><td>Sahne 10</td><td>"Dünyanın bilgi birikimini Türkiye'ye taşımak için bir yolculuktu." anlamında</td></tr>
+  </table></div><p class="hint">Alanı ve görevi söylemediyse alt yazı taşır. Taşıyıcı cümle röportajda yoksa bursiyerle kısa bir ek çekim planlanır.</p></div>
+</section>
+
+<section class="panel" id="p-ssb-tcdd" hidden>
+  <h2>SSB ve TCDD</h2>
+  <p class="sub">Bu iki kurum yeniden çekilmeyecek. Bölümler eldeki röportajlardan kurgulanır: SSB 16–17 Ekim, TCDD 3 Kasım. Sahaya gidilmez; aşağıdakiler masa başında yapılır.</p>
+  <div class="grid">
+    <div class="card good"><h3>SSB · Sahne 6 · Savunma</h3><dl class="kv">
+      <dt>Röportaj</dt><dd>Cam_A ve Cam_B, C0001–C0005 (~17 dk)</dd>
+      <dt>Mekân</dt><dd>Maketlerin önü, kamera dışına bakış</dd>
+      <dt>Elde</dt><dd>Maket ve detay planları (C0006–C0017)</dd>
+      <dt>Eksik</dt><dd>İHA uçuşu, uzay, elektronik sistemler, Ar-Ge lab</dd>
+    </dl></div>
+    <div class="card good"><h3>TCDD · Sahne 7 · Ulaşım</h3><dl class="kv">
+      <dt>Röportaj</dt><dd>Cam A ve Cam B, C0001–C0007 (~21 dk)</dd>
+      <dt>Mekân</dt><dd>Haydarpaşa depo, vagon önü, kadrajın soluna bakış</dd>
+      <dt>Elde</dt><dd>Saha çalışması, ray ölçümü (Cam B C0008–C0020)</dd>
+      <dt>Eksik</dt><dd>Hızlı tren, demiryolu hattı, kontrol merkezi</dd>
+    </dl></div>
+  </div>
+  <div class="bar"><span id="pc-ssb-tcdd">0 / 0</span><div><i id="pb-ssb-tcdd"></i></div><button type="button" data-reset="ssb-tcdd">Sıfırla</button></div>
+  <div class="card" data-group="ssb-tcdd"><h3>Yapılacaklar</h3><ul class="check">
+    <li><label><input type="checkbox" id="st1"><span>SSB ve TCDD röportajlarının transkripti (MacWhisper, large-v3, Türkçe, .srt)</span></label></li>
+    <li><label><input type="checkbox" id="st2"><span>Transkriptten kâğıt kurgu: alan, görev, sahnenin taşıyıcı cümlesi, Sahne 10 cümlesi, final anı</span></label></li>
+    <li><label><input type="checkbox" id="st3"><span>İki bursiyerden ad, alan, ülke/üniversite, unvan (alt yazı için)</span></label></li>
+    <li><label><input type="checkbox" id="st4"><span>İki bursiyerden yurt dışı dönemi fotoğrafları (5–10 adet)</span></label></li>
+    <li><label><input type="checkbox" id="st5"><span>SSB kurumsal iletişimden arşiv: İHA, uzay, Ar-Ge</span></label></li>
+    <li><label><input type="checkbox" id="st6"><span>TCDD kurumsal iletişimden arşiv: hızlı tren, kontrol merkezi</span></label></li>
+  </ul></div>
+  <div class="card"><h3>Röportajda aranacak anlamlar</h3><div class="tbl"><table>
+    <tr><th></th><th>SSB</th><th>TCDD</th></tr>
+    <tr><td>Alanı</td><td>Hangi alanda eğitim aldığı</td><td>Hangi alanda eğitim aldığı</td></tr>
+    <tr><td>Görevi</td><td>Bugün SSB'de görev yaptığı</td><td>Bugün TCDD'de görev yaptığı</td></tr>
+    <tr><td>Taşıyıcı</td><td>Bilgisini savunma teknolojilerinde güçlü ve bağımsız olmak için kullandığı</td><td>Ulaşım altyapısına katkının sorumluluk ve gurur olduğu</td></tr>
+    <tr><td>Sahne 10</td><td>"Bana verilen fırsatı Türkiye'ye katkıya dönüştürüyorum." anlamında</td><td>"Aldığım eğitimin en büyük karşılığı, ülkeme değer katmak." anlamında</td></tr>
+  </table></div><p class="hint">Alanı ve görevi söylemediyse alt yazı taşır. Taşıyıcı cümle mutlaka bulunmalı.</p></div>
+</section>
+
+<section class="panel" id="p-sonra" hidden>
+  <h2>Çekimden sonra</h2>
+  <p class="sub">Kurumdan çıkmadan yedek. Bu adımlar her çekim gününde zorunlu.</p>
+  <div class="card warn"><h3>Üç kopya kuralı</h3><ol>
+    <li>Kartlar sette laptopa değil, <b>iki ayrı harici diske</b> doğrudan kopyalanır.</li>
+    <li>Kopyalar dosya sayısı ve boyutla kontrol edilir.</li>
+    <li>Kartlar kurgu bitip proje teslim edilene kadar <b>formatlanmaz</b>.</li>
+    <li>Drive'a yalnızca üçüncü kopya gider. Drive'daki bir dosyayı silmek bilgisayardaki kopyayı da siler; oradan silme yapılmaz.</li>
+  </ol></div>
+  <div class="card"><h3>Klasör düzeni</h3><div class="tbl"><table>
+    <tr><td>Kurgu klasörü</td><td>Masaüstünde <code>1416 YLYS</code>. Kurgu yalnızca buradan yapılır.</td></tr>
+    <tr><td>Kurum klasörü</td><td><code>TPAO_Batman</code>, <code>MTA</code>, <code>TAGEM_Yenimahalle</code>, <code>TAGEM_Lalahan</code></td></tr>
+    <tr><td>Alt klasör</td><td><code>Cam_A</code>, <code>Cam_B</code>, <code>Drone</code>, <code>Ses</code></td></tr>
+    <tr><td>Kart içeriği</td><td>Kartın tamamı kopyalanır (XML yan dosyaları dahil).</td></tr>
+    <tr><td>Arşiv klasörü</td><td><code>1416_YLYS_Ham_Goruntuler</code>: her çekim <code>05_MTA_2026-12-08</code> gibi sıra no, kurum ve tarihle eklenir; içindekiler listesi güncellenir.</td></tr>
+  </table></div></div>
+  <div class="card warn"><h3>Aynı adlı dosyalar</h3><ul>
+    <li>Sony kameralar her kartta dosyaları C0001, C0002… diye adlandırır. Farklı kurumların klipleri aynı adı taşır.</li>
+    <li>Klasör yapısı bozulmaz; klipler klasöründen çıkarılıp tek yere toplanmaz.</li>
+    <li>Premiere açılışta "Link Media" penceresi çıkarırsa <b>Offline All</b> seçilir. Ada göre otomatik bağlama yanlış kurumun görüntüsünü bağlar.</li>
+    <li>Yeni çekimlerde klipler projeye alınmadan önce kurum ve kamera önekiyle adlandırılır: <code>MTA_A_C0001.MP4</code> ve <code>MTA_A_C0001M01.XML</code>.</li>
+  </ul></div>
+  <div class="card"><h3>Kurguya teslim</h3><ul>
+    <li>Kurum sekmesindeki set notu (en iyi tekrarlar, bakış yönü, sorunlar) kopyalanıp kurgucuya iletilir.</li>
+    <li>Her replik için en iyi tekrarın klip numarası yazılır: örn. "A2 → C0014, 2. tekrar".</li>
+    <li>Bursiyerin ad, alan, ülke ve unvan yazımı bursiyere bir kez daha onaylatılır.</li>
+  </ul></div>
+</section>
+
+<div class="step" id="step"></div>
+</main>
+<footer class="wrap">Çekim tarihleri, ekip ve bursiyer adları netleşince eklenecek. Replikler orijinal senaryodan; değişiklik yönetmen onayıyla.</footer>
+
+<script>
+(function(){
+  // ---- Kurum verisi (senaryo: 01_Orijinal_Senaryo_1416_BURSLARI.pdf)
+  const K=[
+    {id:'tpao',ad:'Türkiye Petrolleri',kisa:'TPAO',sahne:'Sahne 3 · Enerji',yer:'Batman sahası',sure:'~40 sn',
+     F:'Enerjide dışa bağımlılığı azaltmakta sizin işinizin payı ne? Sahadan bir örnek verir misiniz?',
+     onay:'Saha güvenliği: baret, yelek, iş ayakkabısı. Saha sorumlusuyla güzergâh önceden konuşulsun.',
+     A:[['A1','Ben [Ad Soyad].'],['A2','1416 Bursları kapsamında [alan] alanında eğitimimi tamamladım.'],['A3','Bugün Türkiye Petrollerinde [unvan] olarak görev yapıyorum.'],['A4','Yurt dışında kazandığım bilgi ve deneyimi bugün Türkiye\'nin enerji hedefleri için kullanıyorum.']],
+     B:[['B','1416 Bursları benim için bir eğitim fırsatından çok daha fazlasıydı.'],['B2','Yurt dışında öğrendiğimi bugün sahada, ülkem için uyguluyorum.','Yedek. Ana cümle finaldeki anlatıcı cümlesine çok benziyor; kurguda biri seçilecek.']],
+     D:['Petrol sahası, genel','Sondaj kulesi','Enerji tesisi','Kontrol merkezi','Teknik ekip','Bursiyer sahada inceleme yaparken','Teknik toplantı','Veri analizi, ekran başında','Drone: saha genel planı, sondaj kulesine yaklaşma, tesis üstünden geçiş'],
+     elde:'Drone yeniden çekilecek; eldeki 17 Eylül görüntüleri yeterli değil. Saha için uçuş izni önceden alınsın.'},
+    {id:'mta',ad:'Maden Tetkik ve Arama Genel Müdürlüğü',kisa:'MTA',sahne:'Maden · senaryoya eklenen bölüm',yer:'Ankara',sure:'~35 sn',
+     F:'Yürüttüğünüz arama ya da araştırma çalışması Türkiye\'ye ne kazandırıyor? Somut bir örnek verir misiniz?',
+     onay:'Bu bölüm orijinal senaryoda yok. Aşağıdaki replikler diğer kurumlarla aynı kalıpta önerilmiştir; çekimden önce yönetmen onayı gerekir.',
+     A:[['A1','Ben [Ad Soyad].'],['A2','1416 Bursları kapsamında [alan] alanında eğitim aldım.'],['A3','Bugün Maden Tetkik ve Arama Genel Müdürlüğünde [unvan] olarak görev yapıyorum.'],['A4','Edindiğim uzmanlığı Türkiye\'nin yer altı kaynaklarının araştırılması ve ülke ekonomisine kazandırılması için kullanıyorum.','Öneri cümle; senaryoda yok.']],
+     B:[['B','Bugün sahip olduğum uzmanlığı ülkem için kullanıyorum.','Senaryodaki Bursiyer 3 cümlesi.']],
+     D:['Kurum binası, tabela','Laboratuvar ve numune analizi','Harita ve veri ekranları','Araştırmacılar çalışırken','Bursiyer çalışma ortamında','Drone: yerleşke genel planı ve yaklaşma'],
+     elde:'Drone dahil bütün görüntüler çekilecek.'},
+    {id:'tagem',ad:'TAGEM · Yenimahalle',kisa:'TAGEM Yenimahalle',sahne:'Tarım ve Gıda Güvenliği',yer:'Yenimahalle, Ankara',sure:'~30 sn',
+     F:'Yaptığınız araştırma bir gün sofraya nasıl yansıyacak?',
+     onay:'Tarım bölümü iki kurumdan oluşuyor: Yenimahalle ve Lalahan. Replikteki [kurum adı] yerine kurumun tam adı bursiyerle birlikte netleştirilecek.',
+     A:[['A1','Ben [Ad Soyad].','Senaryoda yok; tutarlılık için eklendi.'],['A2','1416 Bursları kapsamında [alan] alanında uzmanlaştım.'],['A3','Bugün Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğüne bağlı [kurum adı] bünyesinde görev yapıyorum.'],['A4','Bilimsel çalışmalarımı Türkiye\'nin tarım politikalarına ve gıda güvenliğine katkı sağlamak için sürdürüyorum.']],
+     B:[['B','Ben Türkiye\'nin geleceğine katkı sunan 1416 bursiyerlerinden biriyim.']],
+     D:['Kurum binası, tabela','Modern tarım teknolojileri','Laboratuvar','Bitki analizleri','Veri ekranları','Araştırmacı çalışırken','Drone: yerleşke genel planı'],
+     elde:'Drone dahil bütün görüntüler çekilecek.'},
+    {id:'lalahan',ad:'TAGEM · Lalahan',kisa:'TAGEM Lalahan',sahne:'Tarım ve Gıda Güvenliği',yer:'Lalahan, Ankara',sure:'~30 sn',
+     F:'Araştırmanız üreticiye ve sofraya nasıl ulaşıyor?',
+     onay:'Tarım bölümünün ikinci kurumu. Senaryoda tek tarım bursiyeri vardı; bu bursiyerin replikleri aynı kalıpta önerilmiştir, yönetmen onayı gerekir.',
+     A:[['A1','Ben [Ad Soyad].'],['A2','1416 Bursları kapsamında [alan] alanında eğitim aldım.'],['A3','Bugün Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğüne bağlı [kurum adı] bünyesinde görev yapıyorum.'],['A4','Araştırmalarımla Türkiye\'nin gıda güvenliğine ve üretim gücüne katkı sağlıyorum.','Öneri cümle; senaryoda yok.']],
+     B:[['B','Öğrendiklerimin karşılığını ülkemin üretiminde görmek istiyorum.','Öneri cümle; senaryoda yok.']],
+     D:['Kurum yerleşkesi, tabela','Laboratuvar','Araştırma alanları','Araştırmacılar çalışırken','Bursiyer çalışma ortamında'],
+     elde:'Bütün görüntüler çekilecek.'}
+  ];
+  const FQ=[
+    ['F1','Yurt dışında sizi en çok değiştiren an ya da deneyim neydi?','Sahne 2 için'],
+    ['F2','Türkiye\'ye dönüp bu kurumda işe başladığınız ilk gün aklınızda ne vardı?','Dönüş anı'],
+    ['F3','Bugün yaptığınız işten, sizin emeğinizin olduğu somut bir örnek verir misiniz?','Kurum sahnesi'],
+    ['F4','1416 Burslarına başvurmayı düşünen bir gence ne söylersiniz?','Sahne 9–10 için yedek']
+  ];
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fill=s=>esc(s).replace(/\[([^\]]+)\]/g,'<span class="blank">$1</span>');
+  const row=(id,code,txt,hint)=>`<li><label><input type="checkbox" id="${id}"><span><span class="line quote"><span class="code">${code}</span>“${fill(txt)}”</span>${hint?`<span class="hint">${esc(hint)}</span>`:''}</span></label></li>`;
+  const plain=(id,txt)=>`<li><label><input type="checkbox" id="${id}"><span>${esc(txt)}</span></label></li>`;
+  document.getElementById('kurumlar').outerHTML=K.map(k=>`
+<section class="panel" id="p-${k.id}" hidden>
+  <h2>${esc(k.kisa)} · ${esc(k.ad)}</h2>
+  <p class="sub">${esc(k.sahne)} · ${esc(k.yer)} · Filmde ${esc(k.sure)}</p>
+  <div class="grid">
+    <div class="card"><h3>Bursiyer</h3><dl class="kv">
+      <dt>Ad Soyad</dt><dd><span class="blank">&nbsp;</span></dd>
+      <dt>Alan</dt><dd><span class="blank">&nbsp;</span></dd>
+      <dt>Ülke / üniversite</dt><dd><span class="blank">&nbsp;</span></dd>
+      <dt>Unvan</dt><dd><span class="blank">&nbsp;</span></dd>
+      <dt>Çekim tarihi</dt><dd><span class="blank">&nbsp;</span></dd>
+    </dl></div>
+    <div class="card warn"><h3>Önce</h3><p>${esc(k.onay)}</p><p>${esc(k.elde)}</p></div>
+  </div>
+  <div class="bar"><span id="pc-${k.id}">0 / 0</span><div><i id="pb-${k.id}"></i></div><button type="button" data-reset="${k.id}">Sıfırla</button></div>
+  <div data-group="${k.id}">
+    <div class="card"><h3>A · Replikler</h3><p class="hint">Her cümle ayrı, en az 3 tekrar, kamera dışına bakış. Köşeli boşluklar bursiyerin bilgileriyle doldurulur.</p><ul class="check">${k.A.map((a,i)=>row(k.id+'-a'+i,a[0],a[1],a[2])).join('')}</ul></div>
+    <div class="card"><h3>B · Sahne 10 için tek cümle</h3><ul class="check">${k.B.map((b,i)=>row(k.id+'-b'+i,b[0],b[1],b[2])).join('')}</ul></div>
+    <div class="grid">
+      <div class="card"><h3>C · Final ve E · İlk gün</h3><ul class="check">
+        ${plain(k.id+'-c1','C · Sessiz an, geniş plan, çalışma ortamında (8–10 sn)')}
+        ${plain(k.id+'-c2','C · Sessiz an, yakın plan (8–10 sn)')}
+        ${plain(k.id+'-e1','E · Kapıdan giriş / kart okutma / masaya oturma (3–4 sn)')}
+        ${plain(k.id+'-e2','Kurum logosu ya da tabelası net bir planda')}
+        ${plain(k.id+'-e3','Oda sesi, 30 sn')}
+      </ul></div>
+      <div class="card"><h3>D · Çalışma görüntüleri</h3><ul class="check">${k.D.map((d,i)=>plain(k.id+'-d'+i,d)).join('')}</ul></div>
+    </div>
+    <div class="card"><h3>F · Ek sorular</h3><p class="hint">Replikler bittikten sonra, aynı kadrajda. Yanıt 15–30 sn; bursiyer soruyu yanıtın içine alsın.</p><ul class="check">${FQ.concat([[ 'F5', k.F, 'Kuruma özel' ]]).map((f,i)=>row(k.id+'-f'+i,f[0],f[1],f[2])).join('')}</ul></div>
+  </div>
+  <div class="card"><h3>Set notu</h3><p class="hint">En iyi tekrarlar (örn. "A2 → C0014, 2. tekrar"), bakış yönü, sorunlar. Bu cihazda saklanır; çekim sonunda kopyalayıp kurgucuya iletin.</p>
+    <textarea id="not-${k.id}" aria-label="${esc(k.kisa)} set notu" placeholder="Bakış yönü: sol / sağ&#10;A1 → …"></textarea>
+    <div class="step" style="margin-top:8px"><button type="button" data-copy="not-${k.id}">Notu kopyala</button></div>
+  </div>
+</section>`).join('');
+
+  // ---- Sekmeler
+  const tabs=[...document.querySelectorAll('#tabs a')];
+  const ids=tabs.map(a=>a.getAttribute('href').slice(1));
+  function show(){
+    let id=(location.hash||'').slice(1); if(!ids.includes(id)) id=ids[0];
+    const i=ids.indexOf(id);
+    ids.forEach(x=>{document.getElementById('p-'+x).hidden=(x!==id)});
+    tabs.forEach(a=>{ if(a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','page'); a.scrollIntoView({block:'nearest',inline:'center'});} else a.removeAttribute('aria-current'); });
+    const st=document.getElementById('step'); st.textContent='';
+    const lbl=a=>a.textContent.trim();
+    if(i>0){const p=document.createElement('a');p.href='#'+ids[i-1];p.textContent='← '+lbl(tabs[i-1]);st.appendChild(p);}
+    if(i<ids.length-1){const n=document.createElement('a');n.href='#'+ids[i+1];n.className='next';n.textContent=lbl(tabs[i+1])+' →';st.appendChild(n);}
+  }
+  window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0);});
+  show();
+
+  // ---- İşaretler ve notlar (sadece bu cihazda)
+  const KEY='1416-rehber';
+  let S={};
+  try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+  function progress(g){
+    const box=document.querySelector('[data-group="'+g+'"]'); if(!box) return;
+    const all=[...box.querySelectorAll('input[type=checkbox]')], done=all.filter(x=>x.checked).length;
+    const pc=document.getElementById('pc-'+g), pb=document.getElementById('pb-'+g);
+    if(pc) pc.textContent=done+' / '+all.length; if(pb) pb.style.width=(all.length?done/all.length*100:0)+'%';
+  }
+  document.querySelectorAll('[data-group]').forEach(box=>{
+    const g=box.dataset.group;
+    box.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+      cb.checked=!!S[cb.id];
+      cb.addEventListener('change',()=>{S[cb.id]=cb.checked;save();progress(g)});
+    });
+    progress(g);
+  });
+  document.querySelectorAll('[data-reset]').forEach(b=>{
+    let armed=0;
+    b.addEventListener('click',()=>{
+      if(Date.now()-armed>3000){armed=Date.now();b.textContent='Emin misiniz?';setTimeout(()=>{b.textContent='Sıfırla'},3000);return}
+      const g=b.dataset.reset;
+      document.querySelectorAll('[data-group="'+g+'"] input[type=checkbox]').forEach(cb=>{cb.checked=false;delete S[cb.id]});
+      save();progress(g);b.textContent='Sıfırla';armed=0;
+    });
+  });
+  document.querySelectorAll('textarea').forEach(t=>{
+    t.value=S[t.id]||'';
+    t.addEventListener('input',()=>{S[t.id]=t.value;save()});
+  });
+  document.querySelectorAll('[data-copy]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const t=document.getElementById(b.dataset.copy);
+      const ok=()=>{b.textContent='Kopyalandı';setTimeout(()=>{b.textContent='Notu kopyala'},2000)};
+      try{navigator.clipboard.writeText(t.value).then(ok,()=>{t.select();b.textContent='Seçildi, ⌘C ile kopyalayın'})}
+      catch(e){t.select();b.textContent='Seçildi, ⌘C ile kopyalayın'}
+    });
+  });
+})();
+</script>

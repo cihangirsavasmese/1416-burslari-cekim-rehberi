@@ -363,7 +363,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
   show();
 
   // ---- İşaretler ve notlar: bu cihazda saklanır, ORTAK açıksa bütün ekiple eşitlenir
-  const KAYIT_URL='';
+  const KAYIT_URL='https://script.google.com/macros/s/AKfycbz55TcJXr9Aa7tlC-cgOHr0ntvYYFNeye7P72JSHcEeS1b1Rk1SBAhYv8KVzGnGO3q3Rw/exec';
   const ORTAK=!!KAYIT_URL && /(^|\.)github\.io$/.test(location.hostname);
   const KEY=ORTAK?'1416-rehber-ortak':'1416-rehber', KUYRUK='1416-rehber-kuyruk', KISI='1416-rehber-kisi';
   const oku=(a,d)=>{try{return JSON.parse(localStorage.getItem(a)||'null')||d}catch(e){return d}};

@@ -54,7 +54,7 @@ function doPost(e) {
       if (satir[x.a]) s.getRange(satir[x.a], 1, 1, 4).setValues([kayit]);
       else if (sayi < EN_COK_ANAHTAR) { s.appendRow(kayit); sayi++; satir[x.a] = sayi + 1; }
       else return;
-      gecmis.appendRow([new Date(simdi), kisi, x.a, typeof deger === 'string' ? deger : (deger ? 'işaretli' : 'boş')]);
+      gecmis.appendRow([new Date(simdi), kisi, x.a, typeof deger === 'string' ? deger.replace(/^([=+\-@])/, "'$1") : (deger ? 'işaretli' : 'boş')]);
     });
     SpreadsheetApp.flush();
     return json_({ ok: true, durum: durum_() });

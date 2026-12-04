@@ -61,6 +61,12 @@ td:first-child{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-n
 .hint{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .quote{font-size:17px}
 .blank{display:inline-block;min-width:8ch;border-bottom:1px dashed var(--muted)}
+.fld{width:100%;font:15px/1.4 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+.fld:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.sync{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px;font-size:14px;color:var(--muted)}
+.sync input{width:16ch;max-width:100%}
+.sync .led{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.sync.on .led{background:#2e8b57}.sync.off .led{background:var(--red)}
 .bar{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:12px}
 .bar div{flex:1;height:5px;background:var(--line);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--red)}
@@ -87,6 +93,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
     <span><b>Çekim:</b> TPAO, MTA, TAGEM Yenimahalle, TAGEM Lalahan</span>
     <span><b>Film:</b> ~6 dk 20 sn</span>
   </div>
+  <div class="sync" id="sync"><span class="led" aria-hidden="true"></span><span id="sync-t" role="status">Kayıtlar yükleniyor…</span><label>Adınız <input class="fld" id="kisi" maxlength="40" autocomplete="name" placeholder="örn. Ayşe"></label></div>
 </header>
 
 <nav aria-label="Bölümler"><div class="wrap" id="tabs">
@@ -189,7 +196,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
 
 <section class="panel" id="p-ekipman" hidden>
   <h2>Ekipman</h2>
-  <p class="sub">Çanta hazırlarken ve toplarken işaretleyin. İşaretler sadece bu cihazda saklanır.</p>
+  <p class="sub">Çanta hazırlarken ve toplarken işaretleyin.</p>
   <div class="bar"><span id="pc-ekipman">0 / 0</span><div><i id="pb-ekipman"></i></div><button type="button" data-reset="ekipman">Sıfırla</button></div>
   <div class="grid" data-group="ekipman">
     <div class="card"><h3>Kamera</h3><ul class="check">
@@ -305,11 +312,11 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
   <p class="sub">${esc(k.sahne)} · ${esc(k.yer)} · Filmde ${esc(k.sure)}</p>
   <div class="grid">
     <div class="card"><h3>Bursiyer</h3><dl class="kv">
-      <dt>Ad Soyad</dt><dd><span class="blank">&nbsp;</span></dd>
-      <dt>Alan</dt><dd><span class="blank">&nbsp;</span></dd>
-      <dt>Ülke / üniversite</dt><dd><span class="blank">&nbsp;</span></dd>
-      <dt>Unvan</dt><dd><span class="blank">&nbsp;</span></dd>
-      <dt>Çekim tarihi</dt><dd><span class="blank">&nbsp;</span></dd>
+      <dt><label for="${k.id}-f-ad">Ad Soyad</label></dt><dd><input class="fld" data-f id="${k.id}-f-ad" maxlength="120" placeholder=""></dd>
+      <dt><label for="${k.id}-f-alan">Alan</label></dt><dd><input class="fld" data-f id="${k.id}-f-alan" maxlength="120" placeholder=""></dd>
+      <dt><label for="${k.id}-f-ulke">Ülke / üniversite</label></dt><dd><input class="fld" data-f id="${k.id}-f-ulke" maxlength="120" placeholder=""></dd>
+      <dt><label for="${k.id}-f-unvan">Unvan</label></dt><dd><input class="fld" data-f id="${k.id}-f-unvan" maxlength="120" placeholder=""></dd>
+      <dt><label for="${k.id}-f-tarih">Çekim tarihi</label></dt><dd><input class="fld" data-f id="${k.id}-f-tarih" maxlength="120" placeholder="gg.aa.yyyy"></dd>
       <dt>Bakış</dt><dd><b>${k.bakis}</b> · A yakın, B geniş · yalnızca yaka mikrofonu</dd>
     </dl></div>
     <div class="card warn"><h3>Önce</h3><p>${esc(k.onay)}</p><p>${esc(k.elde)}</p></div>
@@ -330,7 +337,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
     </div>
     <div class="card"><h3>F · Ek sorular</h3><p class="hint">Replikler bittikten sonra, aynı kadrajda. Yanıt 15–30 sn; bursiyer soruyu yanıtın içine alsın.</p><ul class="check">${FQ.concat([[ 'F5', k.F, 'Kuruma özel' ]]).map((f,i)=>row(k.id+'-f'+i,f[0],f[1],f[2])).join('')}</ul></div>
   </div>
-  <div class="card"><h3>Set notu</h3><p class="hint">En iyi tekrarlar (örn. "A2 → C0014, 2. tekrar"), sorunlar. Bu cihazda saklanır; çekim sonunda kopyalayıp kurgucuya iletin.</p>
+  <div class="card"><h3>Set notu</h3><p class="hint">En iyi tekrarlar (örn. "A2 → C0014, 2. tekrar"), sorunlar. Yazdıklarınız bütün ekipte görünür.</p>
     <textarea id="not-${k.id}" aria-label="${esc(k.kisa)} set notu" placeholder="A1 → …"></textarea>
     <div class="step" style="margin-top:8px"><button type="button" data-copy="not-${k.id}">Notu kopyala</button></div>
   </div>
@@ -352,38 +359,83 @@ footer{color:var(--muted);font-size:13px;padding-block:0 2rem}
   window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0);});
   show();
 
-  // ---- İşaretler ve notlar (sadece bu cihazda)
-  const KEY='1416-rehber';
-  let S={};
-  try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
-  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+  // ---- İşaretler ve notlar: bu cihazda saklanır, ORTAK açıksa bütün ekiple eşitlenir
+  const KAYIT_URL='';
+  const ORTAK=!!KAYIT_URL && /(^|\.)github\.io$/.test(location.hostname);
+  const KEY=ORTAK?'1416-rehber-ortak':'1416-rehber', KUYRUK='1416-rehber-kuyruk', KISI='1416-rehber-kisi';
+  const oku=(a,d)=>{try{return JSON.parse(localStorage.getItem(a)||'null')||d}catch(e){return d}};
+  const yaz=(a,v)=>{try{localStorage.setItem(a,JSON.stringify(v))}catch(e){}};
+  let S=oku(KEY,{}), Q=ORTAK?oku(KUYRUK,{}):{};
+  const boxes=[...document.querySelectorAll('[data-group] input[type=checkbox]')];
+  const texts=[...document.querySelectorAll('textarea, input[data-f]')];
+  const grp=cb=>cb.closest('[data-group]').dataset.group;
   function progress(g){
     const box=document.querySelector('[data-group="'+g+'"]'); if(!box) return;
     const all=[...box.querySelectorAll('input[type=checkbox]')], done=all.filter(x=>x.checked).length;
     const pc=document.getElementById('pc-'+g), pb=document.getElementById('pb-'+g);
     if(pc) pc.textContent=done+' / '+all.length; if(pb) pb.style.width=(all.length?done/all.length*100:0)+'%';
   }
-  document.querySelectorAll('[data-group]').forEach(box=>{
-    const g=box.dataset.group;
-    box.querySelectorAll('input[type=checkbox]').forEach(cb=>{
-      cb.checked=!!S[cb.id];
-      cb.addEventListener('change',()=>{S[cb.id]=cb.checked;save();progress(g)});
-    });
-    progress(g);
+  function paint(){
+    boxes.forEach(cb=>{cb.checked=!!S[cb.id]});
+    texts.forEach(t=>{ if(document.activeElement!==t || !(t.id in Q)) { const v=typeof S[t.id]==='string'?S[t.id]:''; if(t.value!==v) t.value=v; } });
+    document.querySelectorAll('[data-group]').forEach(b=>progress(b.dataset.group));
+  }
+  // --- eşitleme
+  const el=document.getElementById('sync'), elT=document.getElementById('sync-t'), kisi=document.getElementById('kisi');
+  try{kisi.value=localStorage.getItem(KISI)||''}catch(e){}
+  kisi.addEventListener('change',()=>{try{localStorage.setItem(KISI,kisi.value.trim().slice(0,40))}catch(e){}});
+  const saat=()=>new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+  function durum(c,m){el.className='sync '+c; elT.textContent=m}
+  if(!ORTAK){ durum('', 'Kayıtlar yalnızca bu cihazda saklanıyor.'); kisi.parentElement.hidden=true; }
+  function uygula(d){
+    Object.keys(d).forEach(a=>{ if(!(a in Q)) S[a]=d[a].v });
+    yaz(KEY,S); paint();
+  }
+  let mesgul=false, tekrar=false, zam=0;
+  function esitle(){
+    if(!ORTAK) return;
+    if(mesgul){tekrar=true;return}
+    mesgul=true;
+    const giden=Object.assign({},Q), var_=Object.keys(giden).length>0;
+    const istek=var_
+      ? fetch(KAYIT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:kisi.value.trim().slice(0,40),d:Object.keys(giden).map(a=>({a:a,v:giden[a]}))})})
+      : fetch(KAYIT_URL+'?t='+Date.now(),{cache:'no-store'});
+    istek.then(r=>r.json()).then(c=>{
+      if(!c||!c.ok||!c.durum) throw new Error('cevap');
+      Object.keys(giden).forEach(a=>{ if(Q[a]===giden[a]) delete Q[a] });
+      yaz(KUYRUK,Q); uygula(c.durum);
+      durum('on','Ortak kayıt açık · son eşitleme '+saat());
+    }).catch(()=>{
+      durum('off', Object.keys(Q).length ? 'Bağlantı yok. Yazdıklarınız bu cihazda bekliyor, bağlantı gelince gönderilecek.' : 'Bağlantı yok. Son bilinen kayıtlar gösteriliyor.');
+    }).then(()=>{ mesgul=false; if(tekrar){tekrar=false;esitle()} });
+  }
+  function degis(a,v,bekle){
+    S[a]=v; yaz(KEY,S);
+    if(!ORTAK) return;
+    Q[a]=v; yaz(KUYRUK,Q);
+    clearTimeout(zam); zam=setTimeout(esitle,bekle||0);
+  }
+  boxes.forEach(cb=>cb.addEventListener('change',()=>{degis(cb.id,cb.checked);progress(grp(cb))}));
+  texts.forEach(t=>{
+    t.addEventListener('input',()=>degis(t.id,t.value,1200));
+    t.addEventListener('blur',()=>{ if(t.id in Q){clearTimeout(zam);esitle()} });
   });
   document.querySelectorAll('[data-reset]').forEach(b=>{
     let armed=0;
     b.addEventListener('click',()=>{
-      if(Date.now()-armed>3000){armed=Date.now();b.textContent='Emin misiniz?';setTimeout(()=>{b.textContent='Sıfırla'},3000);return}
+      if(Date.now()-armed>3000){armed=Date.now();b.textContent=ORTAK?'Herkes için sıfırlansın mı?':'Emin misiniz?';setTimeout(()=>{b.textContent='Sıfırla'},3000);return}
       const g=b.dataset.reset;
-      document.querySelectorAll('[data-group="'+g+'"] input[type=checkbox]').forEach(cb=>{cb.checked=false;delete S[cb.id]});
-      save();progress(g);b.textContent='Sıfırla';armed=0;
+      document.querySelectorAll('[data-group="'+g+'"] input[type=checkbox]').forEach(cb=>{ if(S[cb.id]) degis(cb.id,false) });
+      paint();b.textContent='Sıfırla';armed=0;
     });
   });
-  document.querySelectorAll('textarea').forEach(t=>{
-    t.value=S[t.id]||'';
-    t.addEventListener('input',()=>{S[t.id]=t.value;save()});
-  });
+  paint();
+  if(ORTAK){
+    durum('', 'Ortak kayıtlar yükleniyor…'); esitle();
+    setInterval(()=>{ if(!document.hidden) esitle() },20000);
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden) esitle() });
+    window.addEventListener('online',esitle);
+  }
   document.querySelectorAll('[data-copy]').forEach(b=>{
     b.addEventListener('click',()=>{
       const t=document.getElementById(b.dataset.copy);
